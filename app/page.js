@@ -1,32 +1,43 @@
 import { Suspense } from 'react';
+import { unstable_cache } from 'next/cache';
+import { connection } from 'next/server';
 
 const tabNewsUrl = 'https://www.tabnews.com.br';
 const colors = ['#ffb54a', '#9ce687', '#66cffa', '#ed88a9'];
 
-async function PublicationCount() {
-  let total = null;
-
-  try {
+const getPublicationCount = unstable_cache(
+  async () => {
     const response = await fetch(
       `${tabNewsUrl}/api/v1/contents?page=1&per_page=1&strategy=new`,
       { cache: 'no-store', signal: AbortSignal.timeout(5000) },
     );
     const header = response.headers.get('x-pagination-total-rows');
-
-    if (response.ok && header && /^\d+$/.test(header)) {
-      total = new Intl.NumberFormat('pt-BR').format(Number(header));
-    }
     await response.body?.cancel();
+
+    if (!response.ok || !header || !/^\d+$/.test(header)) {
+      throw new Error('Resposta inválida ao consultar o total de conteúdos');
+    }
+
+    return Number(header);
+  },
+  ['tabnews-publication-count'],
+  { revalidate: 60 },
+);
+
+async function PublicationCount() {
+  await connection();
+  let count;
+
+  try {
+    count = await getPublicationCount();
   } catch {
-    // A página pode continuar disponível durante uma falha da API.
+    return <p className="count-message">O total de conteúdos está indisponível no momento.</p>;
   }
 
-  return total === null ? (
-    <p className="count-message">O total de conteúdos está indisponível no momento.</p>
-  ) : (
+  return (
     <p className="count-message">
-      <strong>{total}</strong>
-      {total === '1' ? ' conteúdo publicado no TabNews' : ' conteúdos publicados no TabNews'}
+      <strong>{new Intl.NumberFormat('pt-BR').format(count)}</strong>
+      {count === 1 ? ' conteúdo publicado no TabNews' : ' conteúdos publicados no TabNews'}
     </p>
   );
 }
@@ -34,7 +45,7 @@ async function PublicationCount() {
 function Confetti() {
   return (
     <div className="confetti" aria-hidden="true">
-      {Array.from({ length: 48 }, (_, index) => (
+      {Array.from({ length: 200 }, (_, index) => (
         <span
           key={index}
           style={{
