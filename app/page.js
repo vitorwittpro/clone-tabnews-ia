@@ -3,6 +3,7 @@ import { unstable_cache } from 'next/cache';
 import { connection } from 'next/server';
 
 const tabNewsUrl = 'https://www.tabnews.com.br';
+const countFormatter = new Intl.NumberFormat('pt-BR');
 const colors = ['#ffb54a', '#9ce687', '#66cffa', '#ed88a9'];
 
 const getPublicationCount = unstable_cache(
@@ -36,36 +37,35 @@ async function PublicationCount() {
 
   return (
     <p className="count-message">
-      <strong>{new Intl.NumberFormat('pt-BR').format(count)}</strong>
+      <strong>{countFormatter.format(count)}</strong>
       {count === 1 ? ' conteúdo publicado no TabNews' : ' conteúdos publicados no TabNews'}
     </p>
   );
 }
 
-function Confetti() {
-  return (
-    <div className="confetti" aria-hidden="true">
-      {Array.from({ length: 200 }, (_, index) => (
-        <span
-          key={index}
-          style={{
-            '--left': `${2 + ((index * 37) % 96)}%`,
-            '--drift': `${(index % 9 - 4) * 18}px`,
-            '--spin': `${(index % 7 - 3) * 180}deg`,
-            '--delay': `${(index % 11) * 45}ms`,
-            '--duration': `${1800 + (index % 8) * 170}ms`,
-            '--color': colors[index % colors.length],
-          }}
-        />
-      ))}
-    </div>
-  );
-}
+const confettiCount = 400;
+const confetti = (
+  <div className="confetti" aria-hidden="true">
+    {Array.from({ length: confettiCount }, (_, index) => (
+      <span
+        key={index}
+        style={{
+          '--left': `${2 + (index * 96) / confettiCount}%`,
+          '--drift': `${(index % 9 - 4) * 18}px`,
+          '--spin': `${(index % 7 - 3) * 180}deg`,
+          '--delay': `${(index % 11) * 45}ms`,
+          '--duration': `${1800 + (index % 8) * 170}ms`,
+          '--color': colors[index % colors.length],
+        }}
+      />
+    ))}
+  </div>
+);
 
 export default function Home() {
   return (
     <main>
-      <Confetti />
+      {confetti}
       <article className="construction">
         <header className="terminal-header">TabNews</header>
         <div className="terminal-body">

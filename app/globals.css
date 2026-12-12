@@ -107,7 +107,7 @@ a:focus-visible {
   height: 12px;
   border-radius: 2px;
   background: var(--color);
-  animation: fall var(--duration) var(--delay) ease-in both;
+  animation: fall var(--duration) var(--delay) ease-in backwards;
 }
 
 .confetti span:nth-child(3n) {
