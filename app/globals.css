@@ -1,6 +1,7 @@
 :root {
   color-scheme: dark;
-  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-family:
+    ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   background: #111411;
   color: #e3e9e2;
 }
@@ -69,11 +70,15 @@ a,
 }
 
 @media (min-width: 350px) {
-  .count-message { min-block-size: 2lh; }
+  .count-message {
+    min-block-size: 2lh;
+  }
 }
 
 @media (min-width: 620px) {
-  .count-message { min-block-size: 1lh; }
+  .count-message {
+    min-block-size: 1lh;
+  }
 }
 
 a {
@@ -116,8 +121,14 @@ a:focus-visible {
 }
 
 @keyframes fall {
-  0% { opacity: 0; transform: translateY(0) rotate(0); }
-  15%, 75% { opacity: 0.9; }
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0);
+  }
+  15%,
+  75% {
+    opacity: 0.9;
+  }
   100% {
     opacity: 0;
     transform: translate(var(--drift), 100vh) rotate(var(--spin));
@@ -125,5 +136,7 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .confetti { display: none; }
+  .confetti {
+    display: none;
+  }
 }

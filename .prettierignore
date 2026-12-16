@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+.agents/
+.codex/
+package-lock.json
+skills-lock.json
