@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { unstable_cache } from "next/cache";
 import { connection } from "next/server";
 
-const tabNewsUrl  = "https://www.tabnews.com.br";
+const tabNewsUrl = "https://www.tabnews.com.br";
 const countFormatter = new Intl.NumberFormat("pt-BR");
 const colors = ["#ffb54a", "#9ce687", "#66cffa", "#ed88a9"];
 
