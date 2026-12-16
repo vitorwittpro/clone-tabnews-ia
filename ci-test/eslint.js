@@ -1,3 +1,3 @@
 export default function LintTest() {
-  return <div id="first" id="second" />;
+  return <div id="first" />;
 }
